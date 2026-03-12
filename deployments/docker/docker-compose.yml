@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: smartman-postgres
+    environment:
+      POSTGRES_USER: smartman
+      POSTGRES_PASSWORD: smartman
+      POSTGRES_DB: smartman
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartman_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartman -d smartman"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  smartman_pgdata:
